@@ -1,0 +1,46 @@
+{% extends "/view/base.html" %}
+
+
+{% block main %}
+<div class="container">
+  <div class="row ">
+    <div class=" justify-content-center">
+      <div class="card col-sm-5 col-sm-offset-2">
+        <div class="card-header text-center">
+          <h3 class="panel-title">ورود به سایت</h3>
+        </div>
+        <div class="card-body">
+          <form method="POST" id="loginForm">
+            <div class="form-group">
+              <label for="mobile">موبایل یا ایمیل : </label>
+              <input type="text" name="mobile" class="form-control required ltr" id="mobile">
+            </div>
+            <div class="form-group">
+              <label for="password">رمز ورود : </label>
+              <input type="password" name="password" class="form-control required" id="password">
+            </div>
+            <div class="form-group">
+              <label for="captcha">کد امنیتی: </label>
+             <img class="hand reloadcapcha" src="/api/capcha/login/cap.png">
+              <input type="text" class="form-control required ltr number" name="captcha" id="captcha">
+            </div><br>
+            <p class="text-center"> <button type="submit" class="btn btn-outline-success">درخواست ورود</button></p>
+            <p class="error">{{ error }}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock main %}
+{% block script %}
+<script type="text/javascript">
+  $(document).ready(function () {
+    $("#loginForm").validate();
+    $(".reloadcapcha").click(function () {
+      dt = new Date();
+      $(".reloadcapcha").attr('src', '/api/capcha/login/cap.png?id='+dt.getSeconds());
+    });
+  });
+</script>
+{% endblock script %}

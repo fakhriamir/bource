@@ -1,0 +1,189 @@
+{% extends "/view/base.html" %}
+{% block main %}
+<div class="container">
+  <div class="row ">
+    <div class="col  content-center  ">
+      <button id="add" class="btn btn-primary ">پیشنهاد جدید</button>
+    </div>
+  </div>
+</div>
+</div>
+<div class="row ">
+  <div class="col ">
+    <div class="card ">
+      <div class="card-header text-center">
+        <h3 class="panel-title">آخرین پیشنهادات</h3>
+      </div>
+      <div class="card-body" id="suggv">
+
+      </div>
+    </div>
+  </div>
+  <div class="col col-lg-4  ">
+    <div class="card ">
+      <div class="card-header text-center">
+        <h3 class="panel-title">برترین پیشنهادات</h3>
+      </div>
+      <div class="card-body" id="suggtbest">
+
+      </div>
+    </div>
+  </div>
+
+
+</div>
+</div>
+<div id="d" title="پیشنهاد جدید">
+  <div class="form-group" id="mysadds">
+    <div class=" form-group row">
+      <div class="col">
+        <label for="stype">عنوان: </label>
+        <select type="text" name="stype" class="form-control required" id="stype">
+          <option value="0" selected="True">پیشنهاد</option>
+          <option value="1">انتقاد</option>
+          <option value="2">درخواست</option>
+        </select>
+      </div>
+      <div class="col">
+        <label for="stitle">عنوان: </label>
+        <input type="text" name="stitle" maxlength="500" class="form-control required" id="stitle">
+      </div>
+
+    </div>
+    <div class=" form-group row">
+      <div class="col">
+        <label for="stext">توضیح: </label>
+        <textarea type="text" multiple name="stext" maxlength="6000" class="form-control required" id="stext"></textarea>
+      </div>
+    </div>
+    <p class="text-center"> <button id="adds" type="button" class="btn btn-outline-success">اضافه شود</button></p>
+  </div>
+</div>
+{% endblock main %}
+{% block script %}
+<script type="text/javascript">
+  $(function () {
+    ld(); ld1();
+    $("#d").dialog({
+      autoOpen: false, modal: true, show: "blind", hide: "blind", draggable: false, width: "60%", maxWidth: "400px"
+    });
+    $("#add").click(function () {
+      $("#d").dialog("open");
+      return false;
+    });
+
+  });
+
+  $("#adds").on('click', function () {
+
+
+    if ($("#stitle").val() == "" || $("#stext").val() == "") {
+      mes("عنوان و متن خود را وارد نمایید", "");
+      return;
+    }
+    cur = $(this);
+    cur.html("<i class='fa fa-spinner fa-spin btnspinner'></i> " + cur.html());
+    cur.prop("disabled", true);
+    $.ajax({
+      type: "POST",
+      url: "/api/sugg",
+      //data: GetJsonFromForm("#loginform"),
+      data: GetJsonFromForm("#mysadds"),
+      contentType: "application/json; charset=utf-8",
+      dataType: "json",
+      success: function (msg) {
+
+        cur.prop("disabled", false);
+        $("i").remove(".btnspinner");
+        var d = JSON.parse(JSON.stringify(msg));
+        //alert(d["res"]);
+        if (d["res"] == 0) {
+          mes(d["resm"], "");
+          return;
+        }
+        else
+          mes(d["resm"], "");
+        $("#d").dialog('close');
+      },
+      error: function (errormessage) {
+        cur.prop("disabled", false);
+        alert("اشکال در ارتباط");
+      }
+    });
+  });
+  function ld() {
+    cdt = JSON.parse(JSON.stringify({{ sugg| safe}}));
+  ot = "<ul class='list-group'>";
+  jQuery.each(cdt["data"], function (index, item) {
+    mydt = cdt[index];
+    //console.log(index + "--" + item["text"]);
+    //ot+="<li class='list-group-item'>"+item["title"]+"<span class='badge'>"+item["edate"]+"</span></li>"
+    ot += "<div href='' class='list-group-item list-group-item-action' aria-current='true'><div class='d-flex w-100 justify-content-between'>";
+    ot += "<h5 class='mb-1'>" + item["title"] + "</h5>(" + item["name"] + ")<small>" + gregorian_to_jalalidate(item["edate"]) + "</small> </div>";
+    ot += "<p class='mb-1'>" + item["text"] + "</p>";
+    ot += "<sma><i onclick='addsugvote(" + item["id"] + ",\"p\")' class='fa fa-thumbs-up btn btn-outline-success'></i><i onclick='addsugvote(" + item["id"] + ",\"n\")' class='fa fa-thumbs-down btn btn-outline-danger'></i>";
+    sum = item["sum"];
+    if (sum == null) sum = 0;
+    if (parseInt(item["sum"]) >= 0) {
+      ot += " <div class='btn btn-outline-success fa fa-vote'>" + sum + "</div>";
+    }
+    else {
+      ot += " <i class='btn btn-outline-danger fa fa-vote'>" + sum + "</i>";
+    }
+    ot += "رای دهندگان " + item["cnt"] + " نفر </sma></div>";
+
+  });
+  ot += "</ul>";
+  $("#suggv").html(ot);
+}
+  function ld1() {
+    cdt = JSON.parse(JSON.stringify({{ suggbest| safe}}));
+  ot = "<ul class='list-group'>";
+  jQuery.each(cdt["data"], function (index, item) {
+    mydt = cdt[index];
+    //console.log(index + "--" + item["text"]);
+    //ot+="<li class='list-group-item'>"+item["title"]+"<span class='badge'>"+item["edate"]+"</span></li>"
+    ot += "<div href='' class='list-group-item list-group-item-action' aria-current='true'><div class='d-flex w-100 justify-content-between'>";
+    ot += "<h5 class='mb-1'>" + item["title"] + "</h5>(" + item["name"] + ")<small>" + gregorian_to_jalalidate(item["edate"]) + "</small> </div>";
+    ot += "<p class='mb-1'>" + item["text"] + "</p>";
+    ot += "<sma><i onclick='addsugvote(" + item["id"] + ",\"p\")' class='fa fa-thumbs-up btn btn-outline-success'></i><i onclick='addsugvote(" + item["id"] + ",\"n\")' class='fa fa-thumbs-down btn btn-outline-danger'></i>";
+    sum = item["sum"];
+    if (sum == null) sum = 0;
+    if (parseInt(item["sum"]) >= 0) {
+      ot += " <div class='btn btn-outline-success fa fa-vote'>" + sum + "</div>";
+    }
+    else {
+      ot += " <i class='btn btn-outline-danger fa fa-vote'>" + sum + "</i>";
+    }
+    ot += "رای دهندگان " + item["cnt"] + " نفر </sma></div>";
+
+  });
+  ot += "</ul>";
+  $("#suggtbest").html(ot);
+}
+  function addsugvote(id, p) {
+    $.ajax({
+      type: "POST",
+      url: "/api/suggestion/vote/" + id + "/" + p,
+      success: function (msg) {
+
+        $("i").remove(".btnspinner");
+        var d = JSON.parse(JSON.stringify(msg));
+        //alert(d["res"]);
+        if (d["res"] == 0) {
+          mes(d["resm"], "");
+          return;
+        }
+        //else
+        // mes(d["resm"], "");
+
+      },
+      error: function (errormessage) {
+        alert("اشکال در ارتباط");
+      }
+    });
+
+
+  }
+</script>
+{% endblock script %}

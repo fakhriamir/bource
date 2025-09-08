@@ -1,0 +1,230 @@
+{% extends "/view/base.html" %}
+{% block main %}
+<div class="row" id="patt">
+    <div class="col-sm-6 col-lg-4 mb-4">
+        <div class="card ">
+            <div class="card-header">
+                سهام من <a href="/my/stocks/"><i class="fa fa-plus white"></i></a>
+            </div>
+            <div class="card-body">
+
+            </div>
+        </div>
+        <div id="d" title="اضافه کردن سهام">
+            <div class="form-group" id="mysadds">
+                <div class=" form-group row">
+                    <div class="col">
+                        <label for="myssahm">نام سهم: </label>
+                        <input type="text" name="myssahm" class="form-control required" id="myssahm">
+                        <div id="stockResult"></div>
+                    </div>
+                    <div class="col">
+                        <label for="myssabad">نام سبد: </label>
+                        <select id="myssabad" name="myssabad" class="form-select" aria-label="Default select example">
+                        </select>
+                    </div>
+
+                </div>
+                <div class="form-group row" >
+                    <div class="col">
+                        <label for="myscount">تعداد: </label>
+                        <input type="text" name="myscount" class="form-control required ji" id="myscount">
+
+                    </div>
+                    <div class="col">
+                        <label for="mysfee">قیمت هر سهم: </label>
+                        <input type="text" name="mysfee" class="form-control required ji" id="mysfee">
+                    </div>
+                    <div class="col">
+                        <label for="mysdate">تاریخ خرید: </label>
+                        <input type="text" name="mysdate" class="form-control required" id="mysdate">
+                    </div>
+                    <div class=" col">
+                        <label for="myszarar">حد ضرر (%): </label>
+                        <input type="text" name="myszarar" class="form-control required alphanumeric ji" id="myszarar">
+                    </div>
+                    <div class=" col">
+                        <label for="myssood">حد سود (%): </label>
+                        <input type="text" name="myssood" class="form-control required alphanumeric ji" id="myssood">
+                    </div>
+                </div>
+                <p class="text-center"> <button id="mysab" type="button" class="btn btn-outline-success">اضافه شود</button></p>
+            </div>
+        </div>
+        <div id="ds" class="" title="اضافه کردن سبد سهام">
+
+            <div class="form-group">
+                <label for="mysas">عنوان سبد: </label>
+                <input type="text" name="mysas" class="form-control required" id="mysas">
+            </div>
+            <p class="text-center"> <button id="mysasb" type="button" class="btn btn-outline-success">اضافه شود</button></p>
+            <div id="mysasl"></div>
+
+        </div>
+        <button id="add" class="btn btn-primary ">اضافه کردن سهام</button>
+        <button id="adds" class="btn btn-outline-success">اضافه کردن سبد</button>
+        <div class="card p-3">
+            <figure class="p-3 mb-0">
+                <blockquote class="blockquote">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.</p>
+                </blockquote>
+                <figcaption class="blockquote-footer mb-0 text-muted">
+                    Someone famous in <cite title="Source Title">Source Title</cite>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+
+</div>
+{% endblock main %}
+
+
+{% block script %}
+<script>
+    syn = {{ sn | safe }};
+    $(function () {
+        /*var fnf = document.getElementById("mysfee");
+        fnf.addEventListener('keydown', function (evt) {
+            alert(fnf.value )
+            //var n = parseInt(this.value.replace(/\D/g, ''), 10);
+            fnf.value = cetp(fnf.value);
+        }, false);*/
+        $("#mysdate").persianDatepicker({ theme: 'melon' });
+        $("#myssahm").autocomplete({
+            appendTo: "#stockResult",
+            source: syn
+        });
+
+
+        /*var tags = ["c++", "java", "php", "coldfusion", "javascript", "asp", "ruby"];
+        $("#myssahm").autocomplete({
+            source: function (request, response) {
+                var matcher = new RegExp("^" + $.ui.autocomplete.escapeRegex(request.term), "i");
+                response($.grep(tags, function (item) {
+                    return matcher.test(item);
+                }));
+            }
+        });*/
+        $("#mysadds").validate();
+        $(".form-group").validate();
+        mess = "{{ mess }}";
+        if (mess != "") { m(mess) }
+        loadmysasl();
+        // this initializes the dialog (and uses some common options that I do)
+        $("#d").dialog({
+            autoOpen: false, modal: true, show: "blind", hide: "blind", draggable: false, width: "60%", maxWidth: "400px"
+        });
+        $("#ds").dialog({
+            autoOpen: false, modal: true, show: "blind", hide: "blind", draggable: false, width: "60%", maxWidth: "400px"
+        });
+        // next add the onclick handler
+        $("#add").click(function () {
+            $("#d").dialog("open");
+            return false;
+        });
+        $("#adds").click(function () {
+            $("#ds").dialog("open");
+
+            return false;
+        });
+        $("#mysasb").on('click', function () {
+            if ($("#mysas").val() == "")
+                return;
+            cur = $(this);
+            cur.html("<i class='fa fa-spinner fa-spin btnspinner'></i> " + cur.html());
+            cur.prop("disabled", true);
+            $.ajax({
+                type: "POST",
+                url: "/api/my/sag",
+                //data: GetJsonFromForm("#loginform"),
+                data: '{"name":"' + $("#mysas").val() + '"}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (msg) {
+                    cur.prop("disabled", false);
+                    $("i").remove(".btnspinner");
+                    var d = JSON.parse(JSON.stringify(msg));
+                    if (d["res"] = 0) {
+                        m(d["resm"], "");
+                        return;
+                    }
+                    $("#mysas").val("");
+                    loadmysasl();
+                },
+                error: function (errormessage) {
+                    alert("bbbbbbbb");
+                }
+            });
+        });
+        $.ajax({
+            type: "POST",
+            url: "/api/my/sagl",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (msg) {
+                lsfj(msg, "#myssabad");
+            },
+            error: function (errormessage) {
+                mes("خطا در دریافت اطلاعات");
+            }
+        });
+        $("#mysab").on('click', function () {
+            if ($.inArray($("#myssahm").val(), syn) == -1) {
+                mes("نام سهم وارد شده صحیح نمی باشد", "");
+                return;
+            }
+            if(parseInt($("#myssabad").val())==NaN){
+                 mes("تعداد سهم وارد شده صحیح نمی باشد", "");
+                return;
+            }
+            if(parseInt($("#myscount").val())==NaN){
+                 mes("تعداد سهم وارد شده صحیح نمی باشد", "");
+                return;
+            } 
+            if(parseInt($("#mysfee").val())==NaN){
+                 mes("قیمت سهم وارد شده صحیح نمی باشد", "");
+                return;
+            }
+            if(parseInt($("#mysdate").val())==NaN){
+                 mes("تاریخ وارد شده صحیح نمی باشد", "");
+                return;
+            }
+            if(parseInt($("#myszarar").val())==NaN){
+                 mes("حد ضرر وارد شده صحیح نمی باشد", "");
+                return;
+            }
+            if(parseInt($("#myssood").val())==NaN){
+                 mes("حد سود وارد شده صحیح نمی باشد", "");
+                return;
+            }
+            cur = $(this);
+            cur.html("<i class='fa fa-spinner fa-spin btnspinner'></i> " + cur.html());
+            cur.prop("disabled", true);
+            $.ajax({
+                type: "POST",
+                url: "/api/my/sa",
+                //data: GetJsonFromForm("#loginform"),
+                data: GetJsonFromForm("#mysadds"),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (msg) {
+                    cur.prop("disabled", false);
+                    $("i").remove(".btnspinner");
+                    var d = JSON.parse(JSON.stringify(msg));
+                    if (d["res"] = 0) {
+                        m(d["resm"], "");
+                        return;
+                    }
+                    rform("#mysadds");
+                    $("#d").dialog('close');
+                },
+                error: function (errormessage) {
+                    cur.prop("disabled", false);
+                    alert("اشکال در ارتباط");
+                }
+            });
+        });
+
+    });
+</script>
+{% endblock script %}

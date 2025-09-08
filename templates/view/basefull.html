@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir=rtl>
+
+<head>
+	{% include "/view/main/headertag.html" ignore missing %}
+</head>
+
+<body class="">
+	<!-- HEADER -->
+	{% include "/view/main/header.html" ignore missing %}
+	<!-- END HEADER -->
+	{% block bmain %}
+	{% endblock %}
+	<!-- MAIN PANEL -->
+	<main class="w-100">
+		{% block main %}
+		{% endblock %}
+	</main>
+	<!-- END MAIN PANEL -->
+
+	<!-- PAGE FOOTER -->
+	{% include "/view/main/footer.html" ignore missing %}
+	<!-- END PAGE FOOTER -->
+	{% block script%}
+	{% endblock %}
+
+	<!-- Your GOOGLE ANALYTICS CODE Below -->
+	{% include "/view/main/ga.html" ignore missing %}
+	<script >
+		$(window).on('load', function() {
+			//$(document).tooltip();
+		});
+	</script>
+</body>
+</html>

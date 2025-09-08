@@ -1,0 +1,67 @@
+{% extends "/view/base.html" %}
+{% block main %}
+<div class="container">
+  <div class="row">
+    <div class="justify-content-center">
+      <div class="card col-sm-8 col-sm-offset-2">
+        <div class="card-header text-center">
+          <h3 class="panel-title">عضویت در سایت</h3>
+        </div>
+        <div class="card-body">
+          <form method="POST" id="regform">
+            <div class="form-group">
+              <label for="name">نام و نام خانوادگی : </label>
+              <input type="text" name="name" class="form-control" id="name" value="{{ name }}" data-rule-required="true" >
+            </div>
+            <div class="form-group">
+              <label for="mobile">موبایل : </label>
+              <input type="text" name="mobile" class="form-control required ltr" id="mobile" value="{{ mob }}">
+            </div>
+            <div class="form-group">
+              <label for="email">ایمیل : </label>
+              <input type="email" name="email" class="form-control required email ltr" id="email" value="{{ email }}">
+            </div>
+            <div class="form-group">
+              <label for="password">رمز عبور : </label>
+              <input type="password" name="password" class="form-control required" id="password">
+            </div>
+            <div class="form-group">
+              <label for="captcha">کد امنیتی: </label>
+             <img class="hand reloadcapcha" src="/api/capcha/register/cap.png">
+              <input type="text" class="form-control required ltr" name="captcha" id="captcha">
+            </div>
+            <p class="text-center"><br> <button type="submit" class="btn btn-outline-success" >درخواست عضویت</button></p>
+            <p class="error">{{ error }}</p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock main %}
+
+{% block script %}
+<script type="text/javascript">
+
+  $(document).ready(function () {
+    $("#regform").validate();
+  });
+  /*var form = $("#regform");
+      form.validate({
+          errorPlacement: function errorPlacement(error, element) { element.before(error); },
+          rules: {
+              confirm: {
+                  equalTo: "#password"
+              }
+          }
+      });
+      function checkvalidate()
+      {
+        form.validate().settings.ignore = ":disabled,:hidden";
+            return form.valid();
+        //return true;
+      }*/
+
+</script>
+{% endblock script %}

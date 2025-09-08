@@ -1,0 +1,47 @@
+{% extends "/view/base.html" %}
+{% block main %}
+<div class="container">
+  <div class="row ">
+    <h1>{{data.name}}</h1>
+    <div class=" justify-content-center">
+      <div class="card col-sm-5 col-sm-offset-2">
+        <div class="card-header text-center">
+          <h3 class="panel-title">نمودار شاخص</h3>
+        </div>
+        <div class="card-body">
+
+        </div>
+      </div>
+    </div>
+    <div id="lch" class="ltr">
+    </div>
+  </div>
+</div>
+{% endblock main %}
+{% block script %}
+<script type="text/javascript">
+  $(function () {
+    var arr = {{ chart| safe
+  }};
+  arr = cda(arr);
+  //alert(arr[0].edate);
+  const chart = lc.createChart(document.getElementById("lch"), {
+    localization: {
+      locale: 'fa-IR', dateFormat: 'yyyy/MM/dd',
+      priceFormatter: price =>
+        '' + price
+
+    },
+    width: 800, height: 500
+  });
+  const lineSeries = chart.addLineSeries(arr);
+  lineSeries.setData(eval(arr));
+  //alert(arr);
+  /*lineSeries.setData([
+    { time: '1389-05-05', value: 1437212.3 }, { time: '1390-05-06', value: 1433212.3 }, { time: '1390-05-07', value: 1431212.3 },
+    //{ time: '2020-12-30', value: 1397797.2 },{ time: '2020-12-29', value: 1411859.0 }, { time: '2020-12-28', value: 1437212.3},
+  ]);*/
+  });
+
+</script>
+{% endblock script %}

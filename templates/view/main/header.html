@@ -1,0 +1,33 @@
+<header>
+    <nav class="navbar navbar-expand-md navbar-dark  bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/"><img src="/static/img/logo.png" alt="ان بی ایکس"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="تبديل التنقل">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    {% if not session.get("loginUser") or session["loginUser"] == "" %}
+                    <li class="nav-item"><a class="nav-link" href="/register">ثبت نام</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/login">ورود</a></li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link" href="/my">صفحه من</a>
+                    <ul><li>سهام من</li></ul></li>
+                    {% endif %}
+                    <li class="nav-item"><a class="nav-link" href="/suggestion">پیشنهادات</a></li>
+                </ul><span style="color:#fff"></span>
+                <div id="userState" class="fff">{{session["UserMenu"]|safe}}
+                    <div id="UserSubMenu">
+                        <ul><li>
+                            <a href="/exit">خروج</a>
+                        </li></ul>
+                    </div>
+                </div>
+                <div id="searchDiv">
+                    <input class="form-control me-2" type="search" placeholder="جستجوی نماد" aria-label="جستجوی نماد" type="text" size="30" onkeydown="searchsym(this.value,'#SearchResult',0)">
+                    <div id="SearchResult"></div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

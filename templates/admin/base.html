@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fa-ir">
+	<head>
+		{% include "/admin/main/headertag.html" ignore missing %}
+	</head>
+	<body class="">
+		<!-- HEADER -->
+		{% include "/admin/main/header.html" ignore missing %}
+		<!-- END HEADER -->
+
+		<!-- MAIN PANEL -->
+        {% block main %}        
+        {% endblock %}
+		<!-- END MAIN PANEL -->
+
+		<!-- PAGE FOOTER -->
+		{% include "/admin/main/footer.html" ignore missing %}
+		<!-- END PAGE FOOTER -->
+
+		{% block script%}
+		{% endblock %}		
+
+		<!-- Your GOOGLE ANALYTICS CODE Below -->
+		{% include "/admin/main/ga.html" ignore missing %}	
+
+	</body>
+
+</html>

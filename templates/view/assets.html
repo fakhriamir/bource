@@ -1,0 +1,1076 @@
+{% extends "/view/base.html" %}
+
+
+{% block main %}
+
+<h1>{{symbole.name}} ({{symbole.symbol}})</h1>
+<div class="row">
+    <div class="col-sm-6 col-lg-6 mb-6">
+        <div class="card ">
+            <div class="card-header">
+               اطلاعات سهام
+            </div>
+            <div class="card-body" >
+                {{symbole.kname}}<br>
+                {{symbole.gname}}<br>
+                {{symbole.ename}}<br>
+                {{symbole.tname}}<br>
+                {{symbole.typename}}<br>
+                {{symbole.typedetail}}<br>
+                {{symbole.typeName}}<br>
+                {{symbole.kname}}<br>
+                {{symbole.maxp}}<br>
+                {{symbole.minp}}<br>
+                <n>{{symbole.avgp}}</n><br>
+
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-6 mb-6">
+        <div class="card ">
+            <div class="card-header">
+                قیمت آخرین روز معامله
+            </div>
+            <div class="card-body" >
+            <n>{{dprice.minp}}</n>
+            <n>{{dprice.maxp}}</n>
+            <n> {{dprice.lastp}}</n>
+            <n> {{dprice.firstp}}</n>
+            <n>{{dprice.closep}}</n>
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-sm-12 col-lg-12 mb-12">
+    <div class="card ">
+        <div class="card-header">
+           نمودار قیمت (پایانی) <a class="btn btn-info" href="/chart/1/{{symbole.uid}}">نمودار پیشرفته</a>
+        </div>
+        <div class="card-body">
+            <div id="achart" style="height: 300px; width: 100%;"></div>
+        </div>
+    </div>
+</div>
+<div class="col-sm-12 col-lg-12 mb-12">
+    <div class="card ">
+        <div class="card-header">
+           آرشیو قیمت روزانه
+        </div>
+        <div class="card-body">
+            <table id="grid" class="table table-condensed table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th data-column-id="edate" data-order="desc" data-formatter="edate">تاریخ</th>
+                        <th data-column-id="maxp" data-type="numeric">بالاترین</th>
+                        <th data-column-id="minp" data-type="numeric">پایین‌ترین</th>
+                        <th data-column-id="closep" data-type="numeric">پایانی</th>
+                        <th data-column-id="lastp" data-type="numeric">آخرین</th>
+                        <th data-column-id="firstp" data-type="numeric">اولین</th>
+                        <th data-column-id="value" data-type="numeric" data-formatter="number">ارزش</th>
+                        <th data-column-id="volume" data-type="numeric" data-formatter="number">حجم</th>
+                        <th data-column-id="count" data-type="numeric">تعداد</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+
+  
+    <br>
+
+    <div class="row">
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    میانگین متوسط اول <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="MA_1">
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="MA_2">
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="MA_3">
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="EMA_1">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="EMA_2">
+
+                </div>
+            </div>
+
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="EMA_3">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="MassIndex">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="RSI">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Vortex">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Momentum">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Trix_10">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="ROC">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="ATR">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    بولینگر <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Bollinger">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="ptp">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="SOK">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="TSI">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="AccDist">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Chaikin">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Force">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="OBV">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="KelCh">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Copp">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="UOsc">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="Donchian">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="STD">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="CCI">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="EoM">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="MFI">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="MACD">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="ZigZag">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-6 mb-6">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body" id="ADX">
+
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-lg-12 mb-12">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body">
+                    <div id="chartContainer" style="height: 300px; width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-lg-12 mb-12">
+            <div class="card ">
+                <div class="card-header">
+                    <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+                </div>
+                <div class="card-body">
+                    <div id="zigchart" style="height: 300px; width: 100%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br>price<br>
+    <div style="direction: ltr;">
+        {{ price }}
+    </div>
+    <div id="lch" style="direction: ltr;"></div>
+    <br>dprice<br>
+
+    <div class="card ">
+        <div class="card-header">
+            قیمت <a href="/wiki/"><i class="fa fa-wikipedia-w white"></i></a>
+        </div>
+        <div class="card-body">
+            {{ dprice.closep }}-
+            {{ dprice.maxp }}-
+            {{ dprice.minp }}-
+        </div>
+    </div>
+
+    <div id="ddd"></div>
+    {% endblock main %}
+
+    {% block script %}
+    <script type="text/javascript">
+        var z1 = [], z2 = [];
+        $(function () {
+            //$("#tabs").tabs();
+            $("#grid").bootgrid({
+                ajax: true,
+                post: function () {
+                    /* To accumulate custom parameter with the request object */
+                    return {
+                        id: "{{symbole.bid}}"
+                    };
+                },
+                url: "/api/getprice/view/",
+                //selection: true,
+                //multiSelect: true,
+                //rowSelect: true,
+                //keepSelection: true,
+                formatters: {
+                    "edate": function (column, row) {
+                        return "<span title='" + getGregorianDate(row.edate) + " " + getDayOfWeek(row.edate) + "'>" + gregorian_to_jalalidate(row.edate) + "</span>";
+                        //var strDate = row.edate.substring(6, 9) + "/" + row.edate.substring(4, 6) + "/" + row.edate.substring(0, 4);
+                        //return ""strDate;
+                    },
+                    "number": function (column, row) {
+                        return "<span title='" + row[column.id].toLocaleString("fa-IR") + "'>" + nFormatter(row[column.id]) + "</span>";
+                        //var strDate = row.edate.substring(6, 9) + "/" + row.edate.substring(4, 6) + "/" + row.edate.substring(0, 4);
+                        //return ""strDate;
+                    }
+
+                }
+            });
+            gcdata();
+            //alert(gregorian_to_jalali(2020, 12, 14));
+        });
+        function cc1(s1, s2, s3, s4, s5, s6, s7, s8, l1, l2, l3, l4, l5, l6, l7, l8, tn, tt) {
+            //ot = '<div class="col-sm-6 col-lg-4 mb-4"><div class="card ' + sa + '"><div class="card-header">' + typeName + '</a></div><div class="card-body"></div></div></div>';
+            //ot += "";
+            //$("#patt").append(ot);
+            $("#" + tn).prev().text(tt);
+            var con = document.getElementById(tn);//$("#"+tn+" .card-body");
+            //alert($("#"+tn).width());
+            const chart = LightweightCharts.createChart(con, {
+                width: $("#" + tn).width(), height: ($("#" + tn).width() / 3) * 2, layout: {
+                    fontFamily: 'vazir',
+                    backgroundColor: '#fff',
+                },
+                title: l2,
+
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                priceScale: {
+                    //borderColor: 'rgba(197, 203, 206, 0.0)',
+                },
+                timeScale: {
+                    borderColor: 'rgba(197, 203, 206, 0.8)',
+                    timeVisible: true,
+                },
+                localization: {
+                    timeFormatter: function (a) {
+                        return dateFormatter.formatLight(a);
+                    },
+                    priceFormatter: function (a) {
+                        return a.toFixed(0);
+                    }
+                }
+            });
+            //const lineSeries = chart.addLineSeries({ title: l1 });
+            //lineSeries.setData(s1);
+            var extraSeries = chart.addAreaSeries({
+                title: l1,
+                //topColor: 'rgba(255, 192, 0, 0.7)',
+                //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                lineColor: 'blue',
+                lineWidth: 1, priceLineVisible: false,
+            });
+            extraSeries.setData(s1);
+
+
+            var extraSeries = chart.addAreaSeries({
+                title: l2,
+                //topColor: 'rgba(255, 192, 0, 0.7)',
+                //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                lineColor: 'red',
+                lineWidth: 1, priceLineVisible: false,
+            });
+            extraSeries.setData(s2);
+
+            if (s3 != null) {
+
+                var extra1Series = chart.addAreaSeries({
+                    title: l3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'green',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s3);
+            }
+            if (s4 != null) {
+                var extra1Series = chart.addAreaSeries({
+                    title: l4,
+                    lineStyle: 3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'blue',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s4);
+            }
+            if (s5 != null) {
+                var extra1Series = chart.addAreaSeries({
+                    title: l5,
+                    lineStyle: 3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'blue',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s5);
+            }
+            if (s6 != null) {
+                var extra1Series = chart.addAreaSeries({
+                    title: l6,
+                    lineStyle: 3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'blue',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s6);
+            }
+            if (s7 != null) {
+                var extra1Series = chart.addAreaSeries({
+                    title: l7,
+                    lineStyle: 3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'blue',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s7);
+            }
+            if (s8 != null) {
+                var extra1Series = chart.addAreaSeries({
+                    title: l8,
+                    lineStyle: 3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'blue',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s8);
+            }
+        }
+        function cc(s1, s2, s3, s4, l1, l2, l3, l4, tn, tt) {
+            //ot = '<div class="col-sm-6 col-lg-4 mb-4"><div class="card ' + sa + '"><div class="card-header">' + typeName + '</a></div><div class="card-body"></div></div></div>';
+            //ot += "";
+            //$("#patt").append(ot);
+            $("#" + tn).prev().text(tt);
+            var con = document.getElementById(tn);//$("#"+tn+" .card-body");
+            //alert($("#"+tn).width());
+            const chart = LightweightCharts.createChart(con, {
+                width: $("#" + tn).width(), height: ($("#" + tn).width() / 3) * 2, layout: {
+                    fontFamily: 'vazir',
+                    backgroundColor: '#fff',
+                },
+                title: l1,
+
+                crosshair: {
+                    mode: LightweightCharts.CrosshairMode.Normal,
+                },
+                priceScale: {
+                    borderColor: 'rgba(197, 203, 206, 0.0)',
+                },
+                timeScale: {
+                    borderColor: 'rgba(197, 203, 206, 0.8)',
+                    timeVisible: true,
+                },
+                localization: {
+                    timeFormatter: function (a) {
+                        return dateFormatter.formatLight(a);
+                    },
+                    priceFormatter: function (a) {
+                        return a.toFixed(0);
+                    }
+                }
+            });
+            //const lineSeries = chart.addLineSeries({ title: l1 });
+            //lineSeries.setData(s1);
+            var extraSeries = chart.addAreaSeries({
+                title: l1,
+                lineColor: 'blue',
+                lineWidth: 1,
+                priceLineVisible: false,
+
+            });
+            extraSeries.setData(s1);
+
+            if (s2 != null) {
+                var extraSeries = chart.addAreaSeries({
+                    title: l2,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'red',
+                    lineWidth: 1,
+                    priceLineVisible: false,
+
+                });
+                extraSeries.setData(s2);
+            }
+            if (s3 != null) {
+
+                var extra1Series = chart.addAreaSeries({
+                    title: l3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'green',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s3);
+            }
+            if (s4 != null) {
+                var extra1Series = chart.addAreaSeries({
+                    title: l4,
+                    lineStyle: 3,
+                    //topColor: 'rgba(255, 192, 0, 0.7)',
+                    //bottomColor: 'rgba(255, 192, 0, 0.3)',
+                    lineColor: 'blue',
+                    lineWidth: 1, priceLineVisible: false,
+                });
+                extra1Series.setData(s4);
+            }
+        }
+        function gcdatab(cdt) {
+            if (cdt == "0" || cdt == "") {
+                mes("خطا در دریافت اطلاعات");
+                return
+            }
+            //$("#ddd").text(JSON.stringify(cdt["ZigZag1"]));
+            cdt = JSON.parse(JSON.stringify(cdt));
+            jsonObj = [];
+            jsonObj1 = [];
+            jsonObj2 = [];
+            jsonObj3 = [];
+            jsonObj4 = [];
+            jsonObj5 = [];
+            jsonObj6 = [];
+            jsonObj7 = [];
+            jsonObj8 = [];
+            var fnt = [];
+            var fnt1 = [];
+            fnt[0] = "میانگین متوسط ده روزه";
+            fnt[1] = "میانگین متوسط 20 روزه";
+            fnt[2] = "میانگین متوسط 120";
+            fnt[3] = "میانگین متوسط تصاعدی 10 روزه";
+            fnt[4] = "میانگین متوسط تصاعدی 20 روزه";
+            fnt[5] = "میانگین متوسط تصاعدی 120 روزه";
+            fnt[6] = "اندیکاتور مومنتوم";
+            fnt[7] = "(ATR) میانگین محدوده واقعی"
+            fnt[8] = "کانال Donchian"
+            fnt[9] = "انحراف معيار Standard Deviation"
+            var fn = ["MA_1", "MA_2", "MA_3", "EMA_1", "EMA_2", "EMA_3", "Momentum", "ATR", "Donchian", "STD"];
+            jQuery.each(fn, function (index, item) {
+                mydt = cdt[item];
+                $.each(mydt, function (k, v) {
+                    //console.log(k);
+                    item = {}; item1 = {};
+                    item1["value"] = checkNULL(v);
+                    item["value"] = cdt["close"][k];
+                    item["time"] = item1["time"] = cdt["edate"][k];//date.getFullYear()+ "-" + (date.getMonth()+1) + "-" + date.getDate() //getDateFromUNIX(cdt["edate"][]);
+                    jsonObj.push(item);
+                    jsonObj1.push(item1);
+                });
+                cc(jsonObj, jsonObj1, null, null, 'پایانی', '', '', '', fn[index], fnt[index]);
+            });
+
+            /////////////////////////////////////////////////////////////////////////
+            fnt1[0] = "(ROC) نرخ تغییر *";
+            fnt1[1] = "تریکس (TRIX) *"
+            fnt1[2] = "شاخص توده (Mass Index)"
+            fnt1[3] = "شاخص گرداب (Vortex)"
+            fnt1[4] = "اندیکاتورRSI"
+            fnt1[5] = "شاخص قدرت واقعی (TSI)"
+            fnt1[6] = "اندیکاتور تراکم/توزیع"
+            fnt1[7] = "اندیکاتور چایکین (Chaikin)"
+            fnt1[8] = "شاخص گردش پول (Money Flow Index) یا MFI"
+            fnt1[9] = "حجم تعادلی (On-Balance Volume)"
+            fnt1[10] = "شاخص نیرو (Force index)"
+            fnt1[11] = "اندیکاتور نشانگر سهولت حرکت (EOM)"
+            fnt1[12] = " Coppock Curve "
+            fnt1[13] = "اسیلاتور نهایی (Ultimate Oscillator)"
+            var fn1 = ["ROC", "Trix_10", "MassIndex", "Vortex", "RSI", "TSI", "AccDist", "Chaikin",
+                "MFI", "OBV", "Force", "EoM", "CCI", "Copp", "UOsc"];
+            var zn = [100, 100, 1, 100, 100, 100, 100, 1, 1, 1, 1, 1, 100, 10, 1];
+            jQuery.each(fn1, function (index, item) {
+                mydt = cdt[item];
+                $.each(mydt, function (k, v) {
+                    item = {};
+                    item["value"] = parseFloat(v) * zn[index];
+                    item["time"] = cdt["edate"][k];
+                    jsonObj.push(item);
+
+                });
+                cc(jsonObj, null, null, null, '', '', '', '', fn1[index], fnt1[index]);
+            });
+            /////////////////////////////////////////////////////////////////////////////
+            //BB
+            mydt = cdt["BollingerT"];
+            $.each(mydt, function (k, v) {
+                item = {}; item1 = {}, item2 = {}, item3 = {};
+                item1["value"] = v;
+                item2["value"] = cdt["BollingerB"][k];
+                item3["value"] = cdt["BollingerM"][k];
+                item["value"] = cdt["close"][k];
+                item["time"] = item1["time"] = item2["time"] = item3["time"] = cdt["edate"][k];//date.getFullYear()+ "-" + (date.getMonth()+1) + "-" + date.getDate() //getDateFromUNIX(cdt["edate"][]);
+                jsonObj.push(item);
+                jsonObj1.push(item1);
+                jsonObj2.push(item2);
+                jsonObj3.push(item3);
+            });
+            cc(jsonObj, jsonObj1, jsonObj2, jsonObj3, 'پایانی', '', '', '', 'Bollinger', 'باند بولینگر');
+
+            mydt = cdt["SOK"];
+            $.each(mydt, function (k, v) {
+                item = {}; item1 = {}, item2 = {};
+                item1["value"] = v;
+                item2["value"] = cdt["SOD"][k];
+                item["value"] = cdt["close"][k];
+                item["time"] = item1["time"] = item2["time"] = cdt["edate"][k];//date.getFullYear()+ "-" + (date.getMonth()+1) + "-" + date.getDate() //getDateFromUNIX(cdt["edate"][]);
+                jsonObj.push(item);
+                jsonObj1.push(item1);
+                jsonObj2.push(item2);
+            });
+            cc(jsonObj, jsonObj1, jsonObj2, null, 'پایانی', 'SOK', 'SOD', '', 'SOK', 'استوکاستیک');
+
+            //کانال Keltner
+            mydt = cdt["KelChM"];
+            $.each(mydt, function (k, v) {
+                item = {}; item1 = {}, item2 = {};
+                item1["value"] = v;
+                item2["value"] = cdt["KelChU"][k];
+                item3["value"] = cdt["KelChD"][k];
+                item["value"] = cdt["close"][k];
+                item["time"] = item1["time"] = item2["time"] = item3["time"] = cdt["edate"][k];//date.getFullYear()+ "-" + (date.getMonth()+1) + "-" + date.getDate() //getDateFromUNIX(cdt["edate"][]);
+                jsonObj.push(item);
+                jsonObj1.push(item1);
+                jsonObj2.push(item2);
+                jsonObj3.push(item3);
+            });
+            cc(jsonObj, jsonObj1, jsonObj2, jsonObj3, 'پایانی', 'M', 'U', 'D', 'KelCh', 'کانال Keltner');
+
+            //macd
+            mydt = cdt["MACD_12_26"];
+            $.each(mydt, function (k, v) {
+                item = {}; item1 = {}, item2 = {};
+                item1["value"] = v;
+                item2["value"] = cdt["MACDsign_12_26"][k];
+                item["value"] = cdt["MACDdiff_12_26"][k];
+                item["time"] = item1["time"] = item2["time"] = cdt["edate"][k];//date.getFullYear()+ "-" + (date.getMonth()+1) + "-" + date.getDate() //getDateFromUNIX(cdt["edate"][]);
+                jsonObj.push(item);
+                jsonObj1.push(item1);
+                jsonObj2.push(item2);
+            });
+            cc(jsonObj, jsonObj1, jsonObj2, null, 'Diff', 'MACD', 'Design', '', 'MACD', 'مک دی');
+
+            //zigzag
+            mydt = cdt["ZigZag3"];
+            $.each(mydt, function (k, v) {
+                item = {}; item1 = {};
+                //            { x: new Date(2017, 10, 1), y: 63 },
+                //cd = new Date(cdt["edate"][k])
+
+                //item["x"] = item1["x"] = cdt["edate"][k];//"new Date("+cd.getFullYear()+ "," + (cd.getMonth()+1) + "," + cd.getDate()+")" //getDateFromUNIX(cdt["edate"][]);
+
+                if (parseInt(v) != 0) {
+                    z1.push({ x: new Date(cdt["edate"][k]), y: Number(cdt["close"][k]) });
+                }
+                z2.push({ x: new Date(cdt["edate"][k]), y: Number(cdt["close"][k]) });
+
+            });
+            zig();
+
+
+            mydt = cdt["PP"];
+            $.each(mydt, function (k, v) {
+                item = {}; item1 = {}; item2 = {}; item3 = {}; item4 = {}; item5 = {}; item6 = {}; item7 = {}, item8 = {};
+                item1["value"] = v;
+                item2["value"] = cdt["R1"][k];
+                item3["value"] = cdt["S1"][k];
+                item4["value"] = cdt["R2"][k];
+                item5["value"] = cdt["S2"][k];
+                item6["value"] = cdt["R3"][k];
+                item7["value"] = cdt["S3"][k];
+                item["value"] = cdt["close"][k];
+                item["time"] = item1["time"] = item2["time"] = item3["time"] = item4["time"] = item5["time"] = item6["time"] = item7["time"] = item8["time"] = cdt["edate"][k];//date.getFullYear()+ "-" + (date.getMonth()+1) + "-" + date.getDate() //getDateFromUNIX(cdt["edate"][]);
+                jsonObj.push(item);
+                jsonObj1.push(item1);
+
+                jsonObj2.push(item2);
+                jsonObj3.push(item3);
+                jsonObj4.push(item4);
+                jsonObj5.push(item5);
+                jsonObj6.push(item6);
+                jsonObj7.push(item7);
+            });
+            cc1(jsonObj1, jsonObj, jsonObj2, jsonObj3, jsonObj4, jsonObj5, jsonObj6, jsonObj7, 'پایانی', 'PP', 'R1', 'S1', 'R2', 'S2', 'R3', 'S3', 'ptp', 'پیوت پوینت‌ها');
+
+        }
+        function gcdata() {
+            getad("/api/getprice/chart/{{symbole.bid}}", 1);
+        }
+        /*.on("selected.rs.jquery.bootgrid", function (e, rows) {
+                            var rowIds = [];
+                            for (var i = 0; i < rows.length; i++) {
+                                rowIds.push(rows[i].id);
+                            }
+                            alert("Select: " + rowIds.join(","));
+                        }).on("deselected.rs.jquery.bootgrid", function (e, rows) {
+                            var rowIds = [];
+                            for (var i = 0; i < rows.length; i++) {
+                                rowIds.push(rows[i].id);
+                            }
+                            alert("Deselect: " + rowIds.join(","));
+                        });
+                    /*
+                                                    var grid = $("#grid-data").bootgrid({
+                                                        ajax: true,
+                                                        url: "/getSymbolePrice/sss/",
+                                                        formatters: {
+                                                            "commands": function (column, row) {
+                                                                return "<button type=\"button\" class=\"btn btn-xs btn-default command-edit\" data-row-id=\"" + row.id + "\"><span class=\"fa fa-pencil\"></span></button> " +
+                                                                    "<button type=\"button\" class=\"btn btn-xs btn-default command-delete\" data-row-id=\"" + row.id + "\"><span class=\"fa fa - trash - o\"></span></button>";
+                                                            }
+                                                        }
+                                                    }).on("loaded.rs.jquery.bootgrid", function () {
+                                                        // Executes after data is loaded and rendered
+                                                        grid.find(".command-edit").on("click", function (e) {
+                                                            alert("You pressed edit on row: " + $(this).data("row-id"));
+                                                        }).end().find(".command-delete").on("click", function (e) {
+                                                            alert("You pressed delete on row: " + $(this).data("row-id"));
+                                                        });
+                                                    });*/
+
+        var ctx = document.getElementById('myChart').getContext('2d');
+        var myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ lbl }},
+        datasets: [{
+            label: 'تعدیل شده',
+            backgroundColor: "#ff0000",
+            borderColor: "#ff1100",
+            data: {{ val }},
+            fill: false,
+            }
+            /*, {
+                label: 'چارت اصلی',
+                fill: false,
+                backgroundColor:"#0000ff",
+                borderColor: "#0011ff",
+                data: [
+                    5, 2, 5, 2, 6, 5, 8, 2
+                ],
+            }*/
+        ]},
+        options: {
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }]
+            }
+        }
+    });
+    </script>
+    <script type="text/javascript">
+        $(function () {
+            var stockChartOptions = {
+                title: {
+                    text: ""
+                },
+                animationEnabled: true,
+                exportEnabled: false,
+                charts: [{
+                    axisX: {
+                        crosshair: {
+                            enabled: true,
+                            snapToDataPoint: true
+                        }
+                    },
+                    axisY: {
+                        crosshair: {
+                            enabled: true,
+                            //snapToDataPoint: true
+                        }
+                    },
+                    data: data
+                }],
+                rangeSelector: {
+                    enabled: false
+
+                }
+            }
+            $("#chartContainer").CanvasJSStockChart(stockChartOptions);
+        });
+
+        var limit = 10000;    //increase number of dataPoints by increasing this
+        var y = 1000;
+        var data = []; var dataSeries = { type: "spline" };
+        var dataPoints = [];
+        for (var i = 0; i < limit; i += 1) {
+            y += Math.round((Math.random() * 10 - 5));
+            dataPoints.push({ x: i, y: y });
+        }
+        dataSeries.dataPoints = dataPoints;
+        data.push(dataSeries);
+    </script>
+    <script>
+        function zig() {
+            var options = {
+                animationEnabled: true,
+                theme: "light2",
+                title: {
+                    text: ""
+                },
+                axisX: {
+                    valueFormatString: "DD MMM"
+                },
+                axisY: {
+                    title: "",
+                    suffix: "",
+                    minimum: 30
+                },
+                toolTip: {
+                    shared: true
+                },
+                legend: {
+                    cursor: "pointer",
+                    verticalAlign: "bottom",
+                    horizontalAlign: "left",
+                    dockInsidePlotArea: true,
+                    itemclick: toogleDataSeries
+                },
+                data: [{
+                    type: "line",
+
+                    showInLegend: true,
+                    name: "زیگ زاگ",
+                    markerType: "square",
+                    xValueFormatString: "DD MMM, YYYY",
+                    color: "#F08080",
+                    yValueFormatString: "#,##0K",
+                    dataPoints:
+                        z1
+
+                },
+                {
+                    type: "line",
+                    showInLegend: true,
+                    name: "پایانی",
+                    //lineDashType: "dash",
+                    yValueFormatString: "#,##0K",
+                    dataPoints:
+                        z2
+
+                }]
+            };
+
+            $("#zigchart").CanvasJSChart(options);
+
+            var achart = {
+                animationEnabled: true,
+                theme: "light2",
+                title: {
+                    text: ""
+                },
+                axisX: {
+                    valueFormatString: "DD MMM"
+                },
+                axisY: {
+                    title: "",
+                    suffix: "",
+                    minimum: 30
+                },
+                toolTip: {
+                    shared: true
+                },
+                legend: {
+                    cursor: "pointer",
+                    verticalAlign: "bottom",
+                    horizontalAlign: "left",
+                    dockInsidePlotArea: true,
+                    itemclick: toogleDataSeries
+                },
+                data: [
+                {
+                    type: "line",
+                    showInLegend: true,
+                    name: "پایانی",
+                    //lineDashType: "dash",
+                    yValueFormatString: "#",
+                    dataPoints:
+                        z2
+
+                }]
+            };
+            $("#achart").CanvasJSChart(achart);
+
+        }
+        function toogleDataSeries(e) {
+            if (typeof (e.dataSeries.visible) === "undefined" || e.dataSeries.visible) {
+                e.dataSeries.visible = false;
+            } else {
+                e.dataSeries.visible = true;
+            }
+            e.chart.render();
+        }
+        //console.log(z1);
+        $("n").digits();
+
+    </script>
+    {% endblock script %}

@@ -1,0 +1,165 @@
+{% extends "/view/basefull.html" %}
+{% block main %}
+<style>
+.onchart-tv-logo.wrapper.expanded
+ {display: none !important;}</style>
+<div id="tv_chart_container" style="width: 100%;"></div>
+
+{% endblock main %}
+
+{% block script %}
+<script type="text/javascript" src="{{ url_for('static', filename='/tv/cl/charting_library.min.js')}}"></script>
+<script type="text/javascript" src="{{ url_for('static', filename='/tv/cl/datafeed/udf/datafeed.js')}}"></script>
+<script type="text/javascript">var delimator = "_";
+
+	function getParameterByName(name) {
+		name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+		var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+			results = regex.exec(location.search);
+		return results === null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+	}
+	var meetingType = localStorage.getItem("lastMeetingType");
+	if (!meetingType)
+		meetingType = "0";
+
+	var lastSearchedSymbol = localStorage.getItem("lastSearchedSymbol");
+	if (!lastSearchedSymbol)
+		lastSearchedSymbol = "{{symbol.code}}";
+
+	var lastSearchedNSCCode = localStorage.getItem("lastSearchedNSCCode");
+	if (!lastSearchedNSCCode)
+		lastSearchedNSCCode = "{{symbol.code}}";
+
+	lastSearchedSymbol = meetingType == "0" ? lastSearchedSymbol : lastSearchedSymbol + delimator + meetingType;
+
+	TradingView.onready(function () {
+		var nbxChart = window.tvWidget = new TradingView.widget({
+			timezone: "Asia/Tehran",
+			fullscreen: true,
+			//debug=false,
+			symbol: '{{symbol.symbol}}',
+			interval: 'D',
+			container_id: "tv_chart_container",
+			//	BEWARE: no trailing slash is expected in feed URL
+			datafeed: new Datafeeds.UDFCompatibleDatafeed(b, 86400000),
+			//datafeed: new Datafeeds.UDFCompatibleDatafeed("https://rlcchartapi.tadbirrlc.com/ChartData", 86400000),
+			library_path: l,
+			locale: "fa",
+			//	Regression Trend-related functionality is not implemented yet, so it's hidden for a while
+			drawings_access: { type: 'black', tools: [{ name: "Regression Trend" }] },
+			disabled_features: ["use_localstorage_for_settings"],
+			enabled_features: ["study"],
+			charts_storage_url: s,
+			charts_storage_api_version: "1.1",
+			client_id: "{{clientid}}",
+			user_id: '{{userid}}}',
+			numeric_formatting: {
+				format: function (date) {
+					return "1";
+				}
+				//,decimal_sign: "."
+			},
+			customFormatters: {
+				dateFormatter: {
+					format: function (date) {
+						return ConvertToShamsi(date.getFullYear(), date.getMonth() + 1, date.getDate());
+					}
+				},
+				timeFormatter: {
+					format: function (date) {
+						let now = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), date.getUTCHours(), date.getUTCMinutes(), date.getUTCSeconds());
+						return "HH:MM".replace("HH", now.getHours(), 2).replace("MM", now.getMinutes(), 2).replace("SS", now.getSeconds(), 2);
+					}
+				},
+				numberFormatter: {
+					format: function (date) {
+						return "123";
+					}
+				}
+			},
+			time_frames: [
+				{ text: "30Y", resolution: "W", description: "کل", title: "کل" },
+				{ text: "1Y", resolution: "D" },
+				{ text: "6M", resolution: "D" },
+				{ text: "3M", resolution: "D" },
+				{ text: "1M", resolution: "D" },
+				{ text: "7D", resolution: "60" },
+				{ text: "1D", resolution: "1" }
+			],
+			logo: {}
+		});
+		nbxChart.onChartReady(function () {
+
+			var iframe = $("#tv_chart_container iframe").contents();
+
+			var selectMeetingType =
+				`<select class="rtl" id='meetingType'>
+<option value='0'>بدون تعدیل</option>
+<option value='1'>با تقسیم سود نقدی</option>
+<option value='2'>با افزایش سرمایه  </option>
+<option value='3'>با افزایش سرمایه و سود نقدی</option>
+</select>`;
+
+			var chbxShowMeetings =
+				`<label class="tadbirfont" style="position: relative;padding: 0 19px 0 0;">
+	نمایش مجامع
+	<input type="checkbox" id='showMeetings' name="showMeetings" style="position: absolute;top: 4px;right: 1px; "/>
+</label>`;
+
+			var btnSendOrder = `<span class="iconed rtl button btn-send-order" >ارسال سفارش</span>`;
+
+			nbxChart.createButton()
+				.removeClass("button")
+				.addClass("select-meetingType-Container tadbirfont")
+				.on("change",
+					function (e) {
+						var meetingType = $("#meetingType", iframe).val();
+						var symbolInterval = nbxChart.symbolInterval();
+						var storageSymbol = localStorage.getItem("lastSearchedNSCCode");
+						if (storageSymbol)
+							symbolInterval.symbol = storageSymbol;
+						var inx = symbolInterval.symbol.indexOf(delimator);
+						var clearSymbol = symbolInterval.symbol;
+						if (inx > -1) {
+							clearSymbol = symbolInterval.symbol != null ? symbolInterval.symbol.substring(0, inx) : symbolInterval.symbol;
+						}
+						lastSearchedSymbol = clearSymbol + delimator + meetingType;
+						nbxChart.setSymbol(lastSearchedSymbol, symbolInterval.interval);
+						localStorage.setItem("lastMeetingType", meetingType);
+					})
+				.append(selectMeetingType);
+
+			nbxChart.createButton()
+				.removeClass("button")
+				.addClass("select-showMeeting-Container tadbirfont")
+				.on("change",
+					function (e) {
+						//var showMeetings = $("#showMeetings", iframe).val();
+						nbxChart.chart().executeActionById("hideAllMarks");
+					})
+				.append(chbxShowMeetings);
+
+
+
+			nbxChart.chart().executeActionById("hideAllMarks");
+			setTimeout(function () { $("#meetingType", iframe).val(meetingType); }, 0);
+
+			var chart = nbxChart.activeChart();
+			chart.onSymbolChanged().subscribe(null,
+				symbol => {
+					var meetingType = $("#meetingType", iframe).val();
+					var delimatorIndex = symbol.ticker.indexOf(delimator);
+					if (delimatorIndex > -1) {
+						symbol.ticker = symbol.ticker.substring(0, delimatorIndex);
+					}
+					symbol.ticker += "_" + meetingType;
+					lastSearchedNSCCode = symbol.id;
+					localStorage.setItem("lastSearchedNSCCode", symbol.id);
+					localStorage.setItem("lastSearchedSymbol", symbol.full_name);
+					localStorage.setItem("lastMeetingType", meetingType);
+				});
+		});
+	});
+	$(".onchart-tv-logo.wrapper.expanded").text("ss");
+</script>
+{% endblock script %}
